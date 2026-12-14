@@ -1,9 +1,12 @@
+# check=skip=InvalidDefaultArgInFrom
+
+ARG ALPINE_VERSION
 FROM hashicorp/terraform:1.16 AS terraform
 # Instead of building from scratch pull my other docker image
 FROM devopsinfra/docker-terragrunt:slim-latest AS builder
 
 # Use a clean tiny image to store artifacts in
-FROM alpine:3.24.2
+FROM alpine:${ALPINE_VERSION}
 
 # Copy all needed files
 COPY --from=terraform /bin/terraform /usr/bin/terraform
